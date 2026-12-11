@@ -1,0 +1,6 @@
+# Arquivos binários: o Git nunca deve trocar quebras de linha dentro deles
+# (no Windows, com core.autocrlf=true, isso estragaria os PDFs gerados pelo diario.py).
+*.pdf binary
+*.png binary
+*.jpg binary
+*.zip binary
