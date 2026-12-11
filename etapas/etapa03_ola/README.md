@@ -50,7 +50,7 @@ cmake --build build -j
    - Placa: **ESP32S3 Dev Module**
    - Flash Size: **16MB (128Mb)**
    - PSRAM: **OPI PSRAM** (obrigatório: a tela usa essa memória)
-   - Porta: a que aparecer ao plugar a placa (geralmente `/dev/ttyUSB0`)
+   - Porta: a que aparecer ao plugar a placa (no Linux, geralmente `/dev/ttyUSB0`; no Windows, `COMx`, como a COM3)
 6. Clique em **Carregar** (seta →). Depois abra o **Monitor Serial** em **115200** baud.
 
 **Deu certo se:** a tela mostra o mesmo que o simulador, o contador do canto sobe a cada segundo
@@ -61,6 +61,7 @@ e o Monitor Serial mostra "Pronto!" e "ligada ha N s".
 | Sintoma | O que fazer |
 |---|---|
 | A IDE não acha a porta | Troque o cabo (pode ser só de carga); confira o passo 4. |
+| Windows: "USB Serial" com erro 28 no Gerenciador de Dispositivos | Falta o driver do chip USB **CH340**: instale o `CH341SER.EXE` (site da WCH). Depois a placa aparece como "USB-SERIAL CH340 (COMx)". |
 | Erro no upload ("Failed to connect") | Segure o botão **BOOT** da placa, aperte e solte **RESET**, solte o BOOT e tente de novo. |
 | Tela preta ou piscando | Confira **PSRAM = OPI PSRAM**. Aperte RESET depois do upload. |
 | Cores trocadas (azul aparece vermelho) | Anote e me avise: ajustamos a ordem das cores na configuração da tela. |

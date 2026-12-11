@@ -12,7 +12,7 @@ from reportlab.platypus import (BaseDocTemplate, PageTemplate, Frame, Paragraph,
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "Diario_do_Projeto.pdf"
 IMG = sys.argv[2] if len(sys.argv) > 2 else "."
-ATUALIZADO = "25/11/2026"
+ATUALIZADO = "10/12/2026"
 
 # Fontes padrão do PDF (Helvetica/Courier): não são embutidas, o arquivo fica pequeno.
 
@@ -60,25 +60,25 @@ def status(s):
     return Paragraph(f'<font color="{c.hexval()}"><b>{s}</b></font>', cell)
 
 # ----------------------------------------------------------------------------------- conteúdo
-ETAPA_ATUAL = "Peças compradas, aguardando a entrega. Etapas 3 a 11 (com o turno) prontas e testadas no simulador; falta rodá-las na placa"
-PROXIMO = ("Enquanto a placa não chega, testar no simulador as etapas 4 a 11 (inclusive o turno) "
-           "(um README por pasta em etapas/). Quando a placa chegar: Etapa 2 (instalar a IDE) e carregar as etapas 3 a 11 nela, na ordem.")
+ETAPA_ATUAL = "Placa chegou. Etapas 3 a 11 (com o turno) rodando na placa de verdade, com o touch ajustado e os botões respondendo bem"
+PROXIMO = ("Etapa 12: salvar a partida ao desligar (memória interna da placa), depois bateria e case. "
+           "Em paralelo, a etapa 13.1 (testar a chave do Playgroup.gg).")
 
 ETAPAS = [
     ("0", "Definir o que o visor deve fazer (a partir do vídeo de referência)", "Concluída"),
     ("0", "Escolher o hardware", "Concluída"),
     ("S", "Simulador no PC: roda os mesmos programas numa janela 800×480 (o mouse faz o papel do dedo)", "Concluída"),
-    ("1", "Comprar a placa ESP32-8048S043C e um cabo USB-C de dados", "Comprada, aguardando entrega"),
-    ("2", "Instalar a Arduino IDE 2, o pacote de placas ESP32 e a biblioteca LovyanGFX", "Pendente"),
-    ("3", "Primeiro programa: acender a tela e escrever um texto (etapas/etapa03_ola)", "Pronto no simulador"),
-    ("4", "Testar o touch: desenhar um ponto onde o dedo encosta (etapas/etapa04_touch)", "Pronto no simulador"),
-    ("5", "Um painel de jogador com a vida e os botões + e - (etapas/etapa05_painel)", "Pronto no simulador"),
-    ("6", "Quatro painéis, com os dois de cima girados 180° (etapas/etapa06_quatro_paineis)", "Pronto no simulador"),
-    ("7", "Menu inicial e configuração do Commander (etapas/etapa07a11_visor)", "Pronto no simulador"),
-    ("8", "Barra superior: UNDO, LOCK, RESET, MENU e FIRST (etapas/etapa07a11_visor)", "Pronto no simulador"),
-    ("9", "Marcadores de veneno e de energia (etapas/etapa07a11_visor)", "Pronto no simulador"),
-    ("10", "Dano de comandante (etapas/etapa07a11_visor)", "Pronto no simulador"),
-    ("11", "Histórico da partida (etapas/etapa07a11_visor)", "Pronto no simulador"),
+    ("1", "Comprar a placa ESP32-8048S043C e um cabo USB-C de dados", "Concluída"),
+    ("2", "Instalar o driver CH340, o arduino-cli, o pacote de placas ESP32 e a biblioteca LovyanGFX", "Concluída"),
+    ("3", "Primeiro programa: acender a tela e escrever um texto (etapas/etapa03_ola)", "Concluída"),
+    ("4", "Testar o touch: desenhar um ponto onde o dedo encosta (etapas/etapa04_touch)", "Concluída"),
+    ("5", "Um painel de jogador com a vida e os botões + e - (etapas/etapa05_painel)", "Concluída"),
+    ("6", "Quatro painéis, com os dois de cima girados 180° (etapas/etapa06_quatro_paineis)", "Concluída"),
+    ("7", "Menu inicial e configuração do Commander (etapas/etapa07a11_visor)", "Concluída"),
+    ("8", "Barra superior: UNDO, LOCK, RESET, MENU e FIRST (etapas/etapa07a11_visor)", "Concluída"),
+    ("9", "Marcadores de veneno e de energia (etapas/etapa07a11_visor)", "Concluída"),
+    ("10", "Dano de comandante (etapas/etapa07a11_visor)", "Concluída"),
+    ("11", "Histórico da partida (etapas/etapa07a11_visor)", "Concluída"),
     ("12", "Extras: salvar a partida ao desligar, bateria, case impressa em 3D", "Pendente"),
 ]
 
@@ -113,6 +113,12 @@ DECISOES = [
     ("24/11/2026", "Visual 8-bit (paleta do NES) desenhado em código, no lugar do visual provisório.",
      "Escolhido entre as versões 16-bit e 8-bit. Desenhado só com retângulos (motor gfx8): não ocupa memória com imagens "
      "e as regras do jogo não mudaram."),
+    ("10/12/2026", "No PC Windows, gravar a placa pelo arduino-cli (terminal) em vez da Arduino IDE.",
+     "O Claude consegue compilar, gravar e ler as mensagens da placa sozinho, e o Enzo só confere a tela. A IDE continua valendo "
+     "para quem preferir janelas (mesmas configurações)."),
+    ("10/12/2026", "Corrigir o touch no placa.h (uma classe LGFX_Placa por cima da configuração pronta), sem mexer na biblioteca.",
+     "A configuração pronta da LovyanGFX não servia para o touch desta placa; ajustando no projeto, a correção vale em qualquer "
+     "computador e sobrevive a atualizações da biblioteca."),
 ]
 
 HISTORICO = [
@@ -155,6 +161,11 @@ HISTORICO = [
                    "partidas do playgroup; envio de eventos em lote só para partidas em que o dono da chave joga; POST /live_sessions é da "
                    "mesa virtual online e não serve para papel. Pontos a testar com a chave: partida em andamento aparece na API, nomes "
                    "dos eventos e ordem dos assentos. Script testar_api.sh e etapa 13 replanejada (13.1 a 13.7)."),
+    ("10/12/2026", "A placa chegou! No PC Windows: driver CH340 instalado (a placa aparecia com erro 28; depois virou a COM3), "
+                   "arduino-cli com esp32 4.0.0 e LovyanGFX 1.3.1. Etapa 3 gravada e a tela acendeu de primeira. Na etapa 4, o touch "
+                   "não respondia: testes direto no chip mostraram o GT911 no endereço 0x5D, o aviso de toque sem chegar ao GPIO18 e "
+                   "as posições em 480×272. Com os três ajustes no placa.h de todas as etapas, o toque caiu embaixo do dedo. "
+                   "O visor completo (com turno e PASS TURN) rodou na placa, com os botões respondendo bem."),
 ]
 
 # ----------------------------------------------------------------------------------- montagem
@@ -192,7 +203,8 @@ s += [box, Spacer(1, 4 * mm)]
 
 s += [P("1. Roteiro e status", h1),
       P("O projeto está dividido em etapas pequenas, feitas uma de cada vez. A coluna Status é atualizada a cada sessão. "
-        "\"Pronto no simulador\" = o código compila para a placa e foi testado no simulador do PC; falta rodar na placa.")]
+        "\"Pronto no simulador\" = o código compila para a placa e foi testado no simulador do PC; falta rodar na placa. "
+        "Desde 10/12/2026, as etapas 3 a 11 também rodam na placa de verdade.")]
 rows = [["Etapa", "O que é", "Status"]] + [[n, t, status(st)] for n, t, st in ETAPAS]
 s += [table(rows, [17 * mm, W - 17 * mm - 34 * mm, 34 * mm])]
 rows = [["Etapa", "O que é", "Status"]] + [[n, t, status(st)] for n, t, st in ETAPAS_PROD]
@@ -267,11 +279,13 @@ s += bullets([
 
 # software
 s += [P("5. Software", h1),
-      P("O programa é escrito em C++ na <b>Arduino IDE</b>. Quando a placa chegar, a configuração será esta:")]
+      P("O programa é escrito em C++ e gravado com a <b>Arduino IDE</b> (no Fedora) ou com o <b>arduino-cli</b> (no PC Windows). Configuração testada na placa:")]
 rows = [["Item", "Valor"],
-        ["IDE", "Arduino IDE 2 (Linux)"],
-        ["Pacote de placas", "esp32 da Espressif, versão 3.x (testado com 3.3.4)"],
-        ["Biblioteca", "LovyanGFX (instalar pelo Gerenciador de Bibliotecas)"],
+        ["Ferramenta", "Arduino IDE 2 (Linux) ou arduino-cli 1.6 (Windows, instalado com winget)"],
+        ["Driver USB (Windows)", "CH340 da WCH (CH341SER.EXE); a placa aparece como COM3"],
+        ["FQBN (arduino-cli)", "esp32:esp32:esp32s3:FlashSize=16M,PSRAM=opi"],
+        ["Pacote de placas", "esp32 da Espressif (testado com 3.3.4 no simulador e 4.0.0 na placa)"],
+        ["Biblioteca", "LovyanGFX (testada com 1.3.1), com os ajustes do touch no placa.h"],
         ["Placa no menu Ferramentas", "ESP32S3 Dev Module"],
         ["Flash Size", "16MB (128Mb)"],
         ["PSRAM", "<b>OPI PSRAM</b> (obrigatório: a tela usa essa memória)"],
